@@ -6,7 +6,6 @@ namespace AracKiralama.Entities
         private DateTime planlananTeslimTarihi;
         private string durum; // Basladi / Bitti / Iptal
 
-        // static sayaç — Ev.Sayac ile aynı pattern
         private static int toplamRezervasyonSayisi = 0;
         public static int ToplamRezervasyonSayisi => toplamRezervasyonSayisi;
 
@@ -46,10 +45,8 @@ namespace AracKiralama.Entities
             }
         }
 
-        // Planlanan gün sayısı
         public int GunSayisi => (int)(PlanlananTeslimTarihi - CikisTarihi).TotalDays;
 
-        // Geç teslim gün sayısı 
         public int GecikmeGunSayisi
         {
             get
@@ -60,14 +57,12 @@ namespace AracKiralama.Entities
             }
         }
 
-        // Default constructor
         public Rezervasyon()
         {
             toplamRezervasyonSayisi++;
             CikisTarihi = DateTime.Now;
         }
 
-        // Parametreli constructor
         public Rezervasyon(int rezervasyonId, Musteri musteri, Arac arac,
                            DateTime cikisTarihi, DateTime planlananTeslimTarihi,
                            SegmentFiyati segmentFiyati,
@@ -77,7 +72,7 @@ namespace AracKiralama.Entities
             this.Musteri = musteri;
             this.Arac = arac;
             this.CikisTarihi = cikisTarihi;
-            this.PlanlananTeslimTarihi = planlananTeslimTarihi; // property üzerinden — validasyon
+            this.PlanlananTeslimTarihi = planlananTeslimTarihi; 
             this.SegmentFiyati = segmentFiyati;
             this.EkSigortaVarMi = ekSigortaVarMi;
 
@@ -91,7 +86,6 @@ namespace AracKiralama.Entities
             }
         }
 
-        // ham_toplam * (1 - indirim_orani)
         public double ToplamTutarHesapla()
         {
             if (SegmentFiyati == null) throw new InvalidOperationException("Segment fiyatı atanmamış.");
@@ -108,7 +102,6 @@ namespace AracKiralama.Entities
 
             double netTutar = Math.Round(hamToplam * (1 - maxIndirim), 2);
 
-            // Ek sigorta: günlük 150 TL
             if (EkSigortaVarMi)
                 netTutar += GunSayisi * 150;
 
@@ -119,13 +112,13 @@ namespace AracKiralama.Entities
         {
             if (GecikmeGunSayisi == 0) return 0;
             double gunlukUcret = SegmentFiyati.EfektifGunlukFiyatHesapla(Arac.Model.SanzimanTipi, GunSayisi);
-            return Math.Round(GecikmeGunSayisi * gunlukUcret * 1.5, 2); // gecikme %50 cezalı
+            return Math.Round(GecikmeGunSayisi * gunlukUcret * 1.5, 2); 
         }
 
         public void IndirimEkle(ProtokolIndirimi indirim)
             => UygulanabilirIndirimler.Add(indirim);
 
-        // Method overloading — özet yazdır
+    
         public void OzetYazdir() => OzetYazdir(false);
 
         public void OzetYazdir(bool detayli)

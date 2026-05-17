@@ -10,7 +10,6 @@ namespace AracKiralama.Services
         private static string sirketAdi = "ÜRÜN RENT A CAR";
         public static string SirketAdi => sirketAdi;
 
-        // Ev.cs'deki Log metodu ile aynı pattern: FileStream + StreamWriter
         public void Log(string mesaj, string dosyaAdi = "islem_log.txt")
         {
             try
@@ -26,7 +25,6 @@ namespace AracKiralama.Services
             catch { }
         }
 
-        // ─── MÜŞTERİ İŞLEMLERİ ────────────────────────────────────────────
 
         public Musteri? MusteriBul(int musteriId)
         {
@@ -86,9 +84,6 @@ namespace AracKiralama.Services
         }
 
 
-
-        // ─── ARAÇ İŞLEMLERİ ───────────────────────────────────────────────
-
   
         public List<Arac> MusaitAraclariGetir(string? segment = null)
         {
@@ -109,7 +104,6 @@ namespace AracKiralama.Services
             );
         }
 
-        // Method overloading — segment filtresi opsiyonel
         public void MusaitAraclariListele() => MusaitAraclariListele(null);
 
         public void MusaitAraclariListele(string? segment)
@@ -136,21 +130,20 @@ namespace AracKiralama.Services
         public Arac? AracBul(int aracId)
             => VeriDepo.Araclar.Find(a => a.AracId == aracId);
 
-        // Aynı araç için tarih aralığı çakışması var mı?
         public bool TarihCakismasiVarMi(int aracId, DateTime yeniCikis, DateTime yeniTeslim)
 
         {
             foreach (var r in VeriDepo.Rezervasyonlar)
             {
-                // İptal edilmiş veya bitmiş rezervasyonlar çakışma sayılmaz
+                
                 if (r.Durum == "Iptal" || r.Durum == "Bitti")
                     continue;
 
-                // Farklı araçsa bakmaya gerek yok
+   
                 if (r.Arac.AracId != aracId)
                     continue;
 
-                // Tarih aralığı çakışma kontrolü
+  
                 bool cakismaVar =
                     yeniCikis < r.PlanlananTeslimTarihi &&
                     yeniTeslim > r.CikisTarihi;
@@ -179,7 +172,7 @@ namespace AracKiralama.Services
 
 
 
-        // ─── FİYAT HESAPLAMA ──────────────────────────────────────────────
+        
 
       
         public void FiyatHesapla(int aracId, int gunSayisi, Musteri? musteri = null)
@@ -233,7 +226,7 @@ namespace AracKiralama.Services
             Console.WriteLine(new string('═', 55));
         }
 
-        // ─── REZERVASYON İŞLEMLERİ ────────────────────────────────────────
+        
 
         public Rezervasyon? RezervasyonOlustur(int musteriId, int aracId,
                                                DateTime cikisTarihi, DateTime teslimTarihi,
@@ -307,12 +300,12 @@ namespace AracKiralama.Services
             var rez = new Rezervasyon(VeriDepo.YeniRezervasyonId(), musteri, arac,
                                       cikisTarihi, teslimTarihi, sf, ekSigorta);
 
-            // Müşteriye ait protokol indirimlerini ekle
+         
             foreach (var ind in VeriDepo.MusteriIcinIndirimler(musteri))
                 rez.IndirimEkle(ind);
 
            
-            // Gelecek tarihli rezervasyonda araç kiralanabilir kalır.
+
             if (cikisTarihi.Date <= DateTime.Today && teslimTarihi.Date >= DateTime.Today)
             {
                 arac.Durum = "Kirada";
@@ -394,7 +387,6 @@ namespace AracKiralama.Services
             Console.WriteLine(new string('═', 70));
         }
 
-        // ─── İSTATİSTİKLER ────────────────────────────────────────────────
 
         public void IstatistikleriGoster()
         {

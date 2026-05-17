@@ -3,8 +3,6 @@ using AracKiralama.Entities;
 namespace AracKiralama.Data
 {
 
-    // Gerçek uygulamada bu veriler veritabanından okunur.
-    // Burada statik listeler olarak tutuyoruz.
     public static class VeriDepo
     {
         //Segment_Fiyatlari 
@@ -31,7 +29,6 @@ namespace AracKiralama.Data
         public static List<Musteri> Musteriler { get; } = new();
         public static List<Rezervasyon> Rezervasyonlar { get; } = new();
 
-        // Araç ID sayacı
         private static int sonAracId = 0;
         private static int sonMusteriId = 0;
         private static int sonRezervasyonId = 0;
@@ -40,7 +37,6 @@ namespace AracKiralama.Data
         public static int YeniMusteriId() => ++sonMusteriId;
         public static int YeniRezervasyonId() => ++sonRezervasyonId;
 
-        // Segment'e göre fiyat getir
         public static SegmentFiyati? SegmentFiyatiBul(string segment)
             => SegmentFiyatlari.Find(sf => sf.Segment == segment);
 
@@ -53,7 +49,6 @@ namespace AracKiralama.Data
             return sonuc;
         }
 
-        // Seed: birkaç örnek araç 
         public static void SeedAraclar()
         {
             if (Araclar.Count > 0) return;
@@ -103,7 +98,6 @@ namespace AracKiralama.Data
             Araclar.Add(new Arac(YeniAracId(), "34 NOP 096", "Beyaz", 89300, "Kiralanabilir", "Ticari", transit, true));
         }
 
-        // Seed: birkaç örnek müşteri
         public static void SeedMusteriler()
         {
             if (Musteriler.Count > 0) return;
@@ -114,21 +108,21 @@ namespace AracKiralama.Data
 
             Musteriler.Add(new YerliMusteri(YeniMusteriId(), "Mehmet", "Demir", "34567890123", "05323456789", "mehmet@mail.com", "B"));
 
-            // Protokol müşterisi — Gazi'de Hoca
+            
             var gazi = new YerliMusteri(YeniMusteriId(), "Mahmut", "Kasap", "45678901234", "05334567890", "ahmet@gazi.edu.tr", "B");
 
             gazi.KurumAdi = "Gazi Üniversitesi";
             gazi.Unvan = "Hoca";
             Musteriler.Add(gazi);
 
-            // VIP Cihan Hoca senaryosu 
+           
             var cihan = new YerliMusteri(YeniMusteriId(), "Cihan", "Yetişken", "56789012345", "05345678901", "cihan@gazi.edu.tr", "B");
 
             cihan.KurumAdi = "Gazi Üniversitesi";
             cihan.Unvan = "Hoca";
             Musteriler.Add(cihan);
 
-            // Yabancı uyruklu müşteri
+        
             Musteriler.Add(new YabanciMusteri(YeniMusteriId(), "John", "Steinbeck", "05301112233", "john@mail.com", "AB1234567", true, "B"));
         }
     }

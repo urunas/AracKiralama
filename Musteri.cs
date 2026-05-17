@@ -87,7 +87,7 @@ namespace AracKiralama.Entities
             }
             catch
             {
-                // Log yazılamazsa program durmasın.
+           
             }
         }
 

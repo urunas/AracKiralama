@@ -45,8 +45,7 @@ namespace AracKiralama
             }
         }
 
-        // ─── MENÜLER ──────────────────────────────────────────────────────
-
+        
         static void AnaSayfaYazdir()
         {
             Console.Clear();
@@ -74,7 +73,6 @@ namespace AracKiralama
             Console.Write("  Seçiminiz: ");
         }
 
-        // 1 - Müsait Araçları Listele
         static void MusaitAraclariListeleMenu()
         {
             Console.WriteLine("\n  Segment filtresi girin (boş bırakırsanız hepsi görünür):");
@@ -85,7 +83,6 @@ namespace AracKiralama
             servis.MusaitAraclariListele(segment);
         }
 
-        // 2 - Fiyat Hesapla
         static void FiyatHesaplaMenu()
         {
             servis.MusaitAraclariListele();
@@ -111,7 +108,6 @@ namespace AracKiralama
             servis.FiyatHesapla(aracId, gun, musteri);
         }
 
-        // 3 - Rezervasyon Yap
         static void RezervasyonYapMenu()
         {
             servis.MusteriListele();
@@ -236,7 +232,6 @@ namespace AracKiralama
             servis.RezervasyonOlustur(musteriId, aracId, cikisTarihi, teslimTarihi, ekSigorta);
         }
 
-        // 4 - Araç Teslim Al
         static void AracTeslimAlMenu()
         {
             servis.RezervasyonlariListele();

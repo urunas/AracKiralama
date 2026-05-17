@@ -30,10 +30,10 @@ namespace AracKiralama.Entities
         public string YakitTipi { get; set; }
         public double YakitTuketimi { get; set; }
         public string CekisTipi { get; set; }
-        public string TamAdi => $"{Marka} {ModelAdi}"; //computed property. bu, marka ve modelAdi'nın birleşimi olarak TamAdi'yı döndürür. 
+        public string TamAdi => $"{Marka} {ModelAdi}"; 
 
 
-        // Parametreli constructor
+      
         public AracModeli(int modelId, string marka, string modelAdi, int modelYili,
                           string kasaTipi, int koltukSayisi, string sanzimanTipi,
                           string yakitTipi, double yakitTuketimi, string cekisTipi,
